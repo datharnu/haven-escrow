@@ -22,7 +22,7 @@ for f in src/HavenEscrowV2.sol src/EscrowFactoryV2.sol src/IDeliveryReceipts.sol
 done | pbcopy
 ```
 
-Before pasting: `npm run audit:check` prints `6 of 6 V2 finding checks passed`, and `forge test --match-contract HostileTokenTest` passes. Save the PDF as `docs/audit/v2-stage-2-2026-11-25.pdf`, then fill the "V2 stage 2" rows in `docs/AUDIT.md` and the README audit table, the README "Audit score in context" line and rubric row, `docs/PROJECT_PAGE.md`, and the QCAI answer in `apps/web/components/questions.tsx`. If Stage 2 names new functions, add them to `FINDINGS_V2` in `scripts/lib/audit-names.ts` only when they name something that must not exist.
+Before pasting: `npm run audit:check` prints `6 of 6 V2 finding checks passed`, and `forge test --match-contract HostileTokenTest` passes. Done on 28 November 2026: saved as `docs/audit/v2-stage-2-2026-11-28.pdf` (78/100, 6 findings, triaged in `docs/AUDIT.md`). For a rerun, save the PDF with that day's date, then fill the "V2 stage 2" rows in `docs/AUDIT.md` and the README audit table, the README "Audit score in context" line and rubric row, `docs/PROJECT_PAGE.md`, and the QCAI answer in `apps/web/components/questions.tsx`. If Stage 2 names new functions, add them to `FINDINGS_V2` in `scripts/lib/audit-names.ts` only when they name something that must not exist.
 
 ## Checklist (HavenEscrow rerun)
 

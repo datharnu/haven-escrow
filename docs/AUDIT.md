@@ -65,7 +65,7 @@ The two PDFs above were run on `src/HavenEscrow.sol` before `src/HavenEscrowV2.s
 | Stage | Report | Generated | Score | Risk level | Findings |
 | --- | --- | --- | --- | --- | --- |
 | V2 stage 1 | [v2-stage-1-2026-11-24.pdf](audit/v2-stage-1-2026-11-24.pdf) | 24 November 2026, 9:37:39 AM | 35/100 | CRITICAL | 6 |
-| V2 stage 2 | pending, 25 November 2026, after this triage | | | | |
+| V2 stage 2 | [v2-stage-2-2026-11-28.pdf](audit/v2-stage-2-2026-11-28.pdf) | 28 November 2026, 11:03:21 PM | 78/100 | HIGH | 6 |
 
 Quantum readiness is "Not scored", as expected on this setting. All six findings cite a function that is not in the paste (`withdraw`, `setFee`, `calculateFee`, `transfer`, `deposit`, `getBalances`). Five are false positives. For `transfer()`, the token transfer the finding describes does exist inside `_pay`, so it is answered with the return-value check and named regression tests. No source change was needed for any of them; `npm run audit:check` re-checks all six.
 
@@ -77,6 +77,19 @@ Quantum readiness is "Not scored", as expected on this setting. All six findings
 | Unchecked external call return values | HIGH | `HavenEscrowV2.sol:transfer()` | No `transfer()` function exists, but the token transfer does: `_pay` (`src/HavenEscrowV2.sol:341`–`347`) calls `IERC20.transfer` and reverts `TransferFailed` if the call fails or returns data that is not `true`; empty return data (non-standard tokens) is accepted. Regression tests in `test/HostileToken.t.sol`: `test_v2_pay_revertsTransferFailed_whenTokenReturnsFalse`, `test_v2_pay_revertsTransferFailed_whenTokenReverts`, `test_v2_resolveTimeout_revertsTransferFailed_whenTokenReturnsFalse` (the receipt-split payout), and `test_v2_pay_acceptsTokenWithNoReturnData`. |
 | Front-running | MEDIUM | `HavenEscrowV2.sol:deposit()` | False positive. There is no `deposit`. Tokens arrive by plain transfer, and `fund()` only marks milestones the balance covers, in order. `acknowledge` is open to anyone, but the result is the same whoever submits it, and it reads only stored values. Signed calls bind the escrow, signer, nonce, deadline, and arguments, so a relayer can submit or withhold them, not change them. |
 | Unbounded loop | MEDIUM | `HavenEscrowV2.sol:getBalances()` | False positive. There is no `getBalances`. `fund`, `sweep`, and `held` loop over the milestones, which the constructor caps at `MAX_MILESTONES = 8` (`src/HavenEscrowV2.sol:55`, `:127`). `acknowledge` has no loop. |
+
+### HavenEscrowV2 Stage 2 findings (28 November 2026)
+
+Same seven files, same order, same "Ethereum (EVM/Solidity)" setting ([`v2-stage-2-2026-11-28.pdf`](audit/v2-stage-2-2026-11-28.pdf)). The V2 source did not change between the two V2 stages (the 24 November commit added regression tests and docs only), so the rise from 35/100 to 78/100 is the auditor's own reading, not a fix. Unlike Stage 1, all six findings name functions that exist. Each was checked against the code; none needs a code change. The printed line numbers do not match the pasted file (`acknowledge` is at line 199, not 103), but the function names do.
+
+| Finding | Severity | Location as printed | Result |
+| --- | --- | --- | --- |
+| Potential reentrancy | HIGH | `HavenEscrowV2.sol:297 (_pay function)` | Not exploitable. Every external function that pays is guarded by `lock` (`src/HavenEscrowV2.sol:111`); `_pay` (`:341`) adds to `paidToFreelancer` or `paidToClient`, and `_settle` (`:330`) sets `Resolved`, before the token call. `test/HostileToken.t.sol` re-enters from the token during `autoRelease` and `resolveTimeout` and gets `Reentrancy`. The suggestion to use `transfer()` is about sending ether; the escrow sends an ERC-20. |
+| Missing access control | HIGH | `HavenEscrowV2.sol:103 (acknowledge function)` | By design. Anyone may call `acknowledge` (`:199`), but it changes state only if the parts hash to the commitment stored for this escrow and milestone and `DeliveryReceipts` holds a receipt signed by the client's registered ML-DSA-87 key; the caller chooses no recipient, amount or split. Covered by `test_acknowledge_refusesReceiptFromAnotherSigner`, `test_acknowledge_refusesMissingReceipt`, `test_acknowledge_refusesWrongHash`, and the `/attack` rows. |
+| Potential overflow in split calculation | MEDIUM | `HavenEscrowV2.sol:284 (_settle function)` | False positive. Solidity 0.8.28 reverts on overflow; `amount` is a `uint128` and `splitBps` is at most 10000 (checked at creation, `:146`–`147`, and in `resolve`, `:266`), so `amount * splitBps` cannot overflow a `uint256`. `testFuzz_silentPanelSplit` fuzzes it. |
+| Unchecked return value from token transfer | MEDIUM | `HavenEscrowV2.sol:297 (_pay function)` | False positive. `_pay` checks both the call and the returned bool and reverts `TransferFailed` (`:347`), as SafeERC20 does. `test_v2_pay_revertsTransferFailed_whenTokenReturnsFalse` and `test_v2_resolveTimeout_revertsTransferFailed_whenTokenReturnsFalse` cover it. |
+| Front-running risk in milestone funding | LOW | `HavenEscrowV2.sol:130 (fund function)` | Not applicable. `fund()` (`:162`) takes no arguments and moves no one's tokens; it marks milestones `Funded` in order when the escrow's free balance covers them, with the same result whoever calls it. |
+| Unbounded loop in held function | LOW | `HavenEscrowV2.sol:270 (held function)` | False positive. `held()` (`:320`) loops over the milestones, which the constructor caps at `MAX_MILESTONES = 8` (`:55`, `:127`). |
 
 What changed from `HavenEscrow`: `HavenEscrowV2` is a copy of `HavenEscrow` with these changes, and nothing else (`diff src/HavenEscrow.sol src/HavenEscrowV2.sol` shows them):
 

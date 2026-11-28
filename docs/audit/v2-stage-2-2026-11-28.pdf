@@ -1,0 +1,721 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 8978
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 22 Tf
+25.2999999999999972 TL
+0.063 0.725 0.506 rg
+39.6850393700787407 785.1970866141732586 Td
+(QoreChain AI) Tj
+ET
+BT
+/F1 16 Tf
+18.3999999999999986 TL
+0.157 g
+39.6850393700787407 756.8506299212598378 Td
+(Security Audit Report) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.392 g
+39.6850393700787407 728.5041732283464171 Td
+(Generated: 11/28/2026, 11:03:21 PM) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.392 g
+39.6850393700787407 700.15771653543311 Td
+(Blockchain: ethereum) Tj
+ET
+0.78 G
+39.6850393700787407 685.9844881889763428 m
+555.5905511811024553 685.9844881889763428 l
+S
+BT
+/F1 12 Tf
+13.7999999999999989 TL
+0. g
+39.6850393700787407 657.6380314960629221 Td
+(Audit Overview) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 629.291574803149615 Td
+(Overall Security Score: 78/100) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 615.1183464566928478 Td
+(Risk Level: HIGH) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 600.9451181102361943 Td
+(Quantum Readiness: not scored for this setting) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0. g
+39.6850393700787407 586.7718897637794271 Td
+(Total Vulnerabilities: 6) Tj
+ET
+BT
+/F1 12 Tf
+13.7999999999999989 TL
+0. g
+39.6850393700787407 544.2522047244094665 Td
+(Executive Summary) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0.235 g
+39.6850393700787407 515.9057480314959321 Td
+(The HavenEscrowV2 contract implements a complex escrow system with multiple parties and states. While it) Tj
+T* (includes several security measures such as PQ-authentication and quorum-based decision making, there are) Tj
+T* (critical vulnerabilities related to reentrancy, access control, and potential integer overflows. The contract also has) Tj
+T* (some medium-risk issues with external interactions and logic flaws that could affect its correctness and security.) Tj
+ET
+0.78 G
+0.5670000000000001 w
+0.78 G
+0.5670000000000001 w
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+40. 430.8663779527558404 121.1468376186891476 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+45. 417.3663779527558972 Td
+(Vulnerability) Tj
+ET
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+161.1468376186891476 430.8663779527558404 48.6000000000000014 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+166.1468376186891192 417.3663779527558972 Td
+(Severity) Tj
+ET
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+209.7468376186891419 430.8663779527558404 108.7755644881876407 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+214.7468376186891135 417.3663779527558972 Td
+(Location) Tj
+ET
+0.06 0.73 0.51 rg
+0.78 G
+0. w
+0.06 0.73 0.51 rg
+318.5224021068767684 430.8663779527558404 236.7575978931405132 -21.4999999999999964 re
+f
+BT
+/F2 10 Tf
+11.5 TL
+1. g
+323.5224021068767684 417.3663779527558972 Td
+(Recommendation) Tj
+ET
+0.78 G
+0.5670000000000001 w
+0.96 g
+0.78 G
+0. w
+0.96 g
+40. 409.3663779527558404 121.1468376186891476 -41.0499999999999972 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 396.71637795275592 Td
+(Potential Reentrancy) Tj
+T* (Vulnerability in Critical) Tj
+T* (Functions) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+161.1468376186891476 409.3663779527558404 48.6000000000000014 -41.0499999999999972 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+166.1468376186891192 396.71637795275592 Td
+(HIGH) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+209.7468376186891419 409.3663779527558404 108.7755644881876407 -41.0499999999999972 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+214.7468376186891135 396.71637795275592 Td
+(HavenEscrowV2.sol:297) Tj
+T* (\(_pay function\)) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+318.5224021068767684 409.3663779527558404 236.7575978931405132 -41.0499999999999972 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+323.5224021068767684 396.71637795275592 Td
+(Use the Checks-Effects-Interactions pattern and consider) Tj
+T* (using `transfer\(\)` instead of `call\(\)` where possible.) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+40. 368.316377952755829 121.1468376186891476 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 355.6663779527559086 Td
+(Missing Access Control on) Tj
+T* (Critical Functions) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+161.1468376186891476 368.316377952755829 48.6000000000000014 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+166.1468376186891192 355.6663779527559086 Td
+(HIGH) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+209.7468376186891419 368.316377952755829 108.7755644881876407 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+214.7468376186891135 355.6663779527559086 Td
+(HavenEscrowV2.sol:103) Tj
+T* (\(acknowledge function\)) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+318.5224021068767684 368.316377952755829 236.7575978931405132 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+323.5224021068767684 355.6663779527559086 Td
+(Add access control checks to ensure only authorized) Tj
+T* (parties can call `acknowledge\(\)`.) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+40. 337.6163779527558404 121.1468376186891476 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 324.96637795275592 Td
+(Potential Overflow in Split) Tj
+T* (Calculation) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+161.1468376186891476 337.6163779527558404 48.6000000000000014 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+166.1468376186891192 324.96637795275592 Td
+(MEDIUM) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+209.7468376186891419 337.6163779527558404 108.7755644881876407 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+214.7468376186891135 324.96637795275592 Td
+(HavenEscrowV2.sol:284) Tj
+T* (\(_settle function\)) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+318.5224021068767684 337.6163779527558404 236.7575978931405132 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+323.5224021068767684 324.96637795275592 Td
+(Ensure all calculations involving percentages are) Tj
+T* (checked for overflow and underflow conditions.) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+40. 306.9163779527557949 121.1468376186891476 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 294.2663779527558745 Td
+(Unchecked Return Value) Tj
+T* (from Token Transfer) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+161.1468376186891476 306.9163779527557949 48.6000000000000014 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+166.1468376186891192 294.2663779527558745 Td
+(MEDIUM) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+209.7468376186891419 306.9163779527557949 108.7755644881876407 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+214.7468376186891135 294.2663779527558745 Td
+(HavenEscrowV2.sol:297) Tj
+T* (\(_pay function\)) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+318.5224021068767684 306.9163779527557949 236.7575978931405132 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+323.5224021068767684 294.2663779527558745 Td
+(Use `safeTransfer\(\)` or similar methods from) Tj
+T* (OpenZeppelin's SafeERC20 library.) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+40. 276.2163779527558063 121.1468376186891476 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 263.566377952755829 Td
+(Front-Running Risk in) Tj
+T* (Milestone Funding) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+161.1468376186891476 276.2163779527558063 48.6000000000000014 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+166.1468376186891192 263.566377952755829 Td
+(LOW) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+209.7468376186891419 276.2163779527558063 108.7755644881876407 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+214.7468376186891135 263.566377952755829 Td
+(HavenEscrowV2.sol:130) Tj
+T* (\(fund function\)) Tj
+ET
+0.96 g
+0.78 G
+0. w
+0.96 g
+318.5224021068767684 276.2163779527558063 236.7575978931405132 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+323.5224021068767684 263.566377952755829 Td
+(Consider batching funding operations or implementing a) Tj
+T* (more robust scheduling mechanism.) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+40. 245.5163779527557892 121.1468376186891476 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+45. 232.8663779527558972 Td
+(Unbounded Loop in Held) Tj
+T* (Function) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+161.1468376186891476 245.5163779527557892 48.6000000000000014 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+166.1468376186891192 232.8663779527558972 Td
+(LOW) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+209.7468376186891419 245.5163779527557892 108.7755644881876407 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+214.7468376186891135 232.8663779527558972 Td
+(HavenEscrowV2.sol:270) Tj
+T* (\(held function\)) Tj
+ET
+1. g
+0.78 G
+0. w
+1. g
+318.5224021068767684 245.5163779527557892 236.7575978931405132 -30.6999999999999993 re
+f
+BT
+/F1 9 Tf
+10.3499999999999996 TL
+0.314 g
+323.5224021068767684 232.8663779527558972 Td
+(Consider caching the held amount or limiting the number) Tj
+T* (of milestones.) Tj
+ET
+0.78 G
+0.5670000000000001 w
+0.78 G
+0. w
+0.78 G
+0.5670000000000001 w
+0.78 G
+0.5670000000000001 w
+BT
+/F1 8 Tf
+9.1999999999999993 TL
+0.588 g
+227.5977952755905562 19.8427559055116944 Td
+(Page 1 of 1 - Powered by QoreChain AI) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R ]
+/Count 1
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+6 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 5 0 R
+/F2 6 0 R
+/F3 7 0 R
+/F4 8 0 R
+/F5 9 0 R
+/F6 10 0 R
+/F7 11 0 R
+/F8 12 0 R
+/F9 13 0 R
+/F10 14 0 R
+/F11 15 0 R
+/F12 16 0 R
+/F13 17 0 R
+/F14 18 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+19 0 obj
+<<
+/Producer (jsPDF 4.0.0)
+/CreationDate (D:20261128230321+01'00')
+>>
+endobj
+20 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000009182 00000 n 
+0000010999 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000009239 00000 n 
+0000009364 00000 n 
+0000009494 00000 n 
+0000009627 00000 n 
+0000009764 00000 n 
+0000009887 00000 n 
+0000010016 00000 n 
+0000010148 00000 n 
+0000010284 00000 n 
+0000010412 00000 n 
+0000010539 00000 n 
+0000010668 00000 n 
+0000010801 00000 n 
+0000010903 00000 n 
+0000011247 00000 n 
+0000011333 00000 n 
+trailer
+<<
+/Size 21
+/Root 20 0 R
+/Info 19 0 R
+/ID [ <D31A100EF47BD38EAEC2AB7DC04A6C80> <D31A100EF47BD38EAEC2AB7DC04A6C80> ]
+>>
+startxref
+11437
+%%EOF
