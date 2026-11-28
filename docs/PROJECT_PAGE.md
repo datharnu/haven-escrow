@@ -109,7 +109,7 @@ Explorer: https://explore.qore.network. If a hash does not render, paste it into
 
 - Repository (Apache-2.0): https://github.com/datharnu/haven-escrow
 - Live demo: https://havenesc.vercel.app (rule and refusals) · https://havenesc.vercel.app/record (replay + Verify all, no wallet) · https://havenesc.vercel.app/practice (create and attack a live 0.1 fUSD escrow)
-- Video (2:12): https://drive.google.com/file/d/1fdnasWVgEd4Xvn6EQttzeeOz6zZIXtOi/view
+- Video (2:12): https://drive.google.com/file/d/1wSIiXRKBrQQs0Vj_FWQM7kPbS_t-Pifx/view
 - Audit: `docs/audit/` (QCAI PDFs) and https://github.com/datharnu/haven-escrow/blob/master/docs/AUDIT.md
 - For judges:
   - Judge it in 5 minutes: https://github.com/datharnu/haven-escrow#judge-it-in-5-minutes
@@ -126,4 +126,4 @@ Explorer: https://explore.qore.network. If a hash does not render, paste it into
 > New in V2 (Escrow D, Scene 6): the client's own ML-DSA-87 Courier delivery receipt decided a silent-panel dispute. The freelancer got 100%, and receipts from another key or over another hash were refused.
 > Try it, no wallet: https://havenesc.vercel.app/record (Verify all) · https://havenesc.vercel.app/practice
 > `npm run evidence` 134/134 · 111 Foundry tests incl. hostile-token · QCAI V1 both stages + V2 both stages (35/100, then 78/100 on the same source) mapped in `docs/AUDIT.md`
-> Repo: https://github.com/datharnu/haven-escrow · Video: https://drive.google.com/file/d/1fdnasWVgEd4Xvn6EQttzeeOz6zZIXtOi/view
+> Repo: https://github.com/datharnu/haven-escrow · Video: https://drive.google.com/file/d/1wSIiXRKBrQQs0Vj_FWQM7kPbS_t-Pifx/view
