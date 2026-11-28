@@ -6,7 +6,7 @@ Built for freelancers in Nigeria and across Africa who are paid by clients abroa
 
 Tunde, a developer in Lagos, takes a two-milestone job worth 2,000 fUSD from Maya, a client in Berlin. Even if an attacker steals Maya's classical wallet key after she funds the escrow, five different release attempts move **0.00 fUSD** — every payout still requires a fresh ML-DSA-87 signature from Maya, a 2-of-3 arbiter split, or the review timeout both accepted at creation. With `HavenEscrowV2`, Maya also cannot pretend she never got the work: if her device signed a delivery receipt for Tunde's file and she then disputes and goes silent, a silent arbiter panel pays Tunde in full instead of splitting the milestone.
 
-[Demo video (2:12)](https://drive.google.com/file/d/1fdnasWVgEd4Xvn6EQttzeeOz6zZIXtOi/view) · [Live demo](https://havenesc.vercel.app) · [Judge in 5 minutes](#judge-it-in-5-minutes) · [Run locally](#run-locally) · [What works today](#what-works-today)
+[Demo video (2:12)](https://drive.google.com/file/d/1fdnasWVgEd4Xvn6EQttzeeOz6zZIXtOi/view) · [Live demo](https://havenesc.vercel.app) · [Try to break it](https://havenesc.vercel.app/attack) · [Judge in 5 minutes](#judge-it-in-5-minutes) · [Run locally](#run-locally) · [What works today](#what-works-today)
 
 <p align="center">
   <a href="https://drive.google.com/file/d/1fdnasWVgEd4Xvn6EQttzeeOz6zZIXtOi/view"><img src="docs/video-cover.jpg" width="880" alt="Watch the Haven Escrow demo" /></a>
@@ -145,11 +145,19 @@ The Build Before Q-Day Post-Quantum dApp track requires a two-stage QCAI dashboa
 
 Everything below runs on QoreChain Diana (`qorechain-diana`, EVM chain ID `9800`) using test fUSD with no real value. If the live testnet RPC is unreachable, `/record` still replays all four recorded scenes and displays `"Could not reach the testnet"` rather than a false pass (see [Known limits](#known-limits)).
 
-1. **Browser replay and live signature check (no wallet, no setup).**
+1. **Try to break it (no wallet, no setup).**
+   Open [havenesc.vercel.app/attack](https://havenesc.vercel.app/attack) and click **Run all attacks**. Each group starts from a call the testnet really accepted (Escrow A's ML-DSA-87 release, Escrow D's receipt recording and its silent-panel timeout), replays it with `eth_call` against the chain state of the block just before it ran, and changes one thing per row: a flipped signature byte, a moved deadline, a forged `release(uint256,address)`, a replay, another sender, Carol's receipt, a ciphertext-only receipt, changed deliverable parts, an early timeout. A row counts only if the contract answers with the outcome it aims at; on 28 November 2026 all 13 rows did (3 controls accepted, 2 other-sender replays accepted, 8 refusals with the targeted error).
+
+   *What it can't show:* it simulates calls, so the node's refusals before broadcast (no open EVM window, a classical window request) are shown by the recorded attempts on `/record`; it needs the testnet RPC to serve past blocks.
+2. **Browser replay and live signature check (no wallet, no setup).**
    Open [havenesc.vercel.app/record](https://havenesc.vercel.app/record) and click **Verify all**. The page reads each recorded transaction from `https://evm-testnet.qore.host`, rebuilds the exact ML-DSA-87 message, fetches the signer's key from `pqcKeyStatus`, verifies the 4,627-byte signature in JavaScript via `@qorechain/pqc`, and matches `Released`/`Resolved` and fUSD `Transfer` logs against `client()` and `freelancer()`. It sends no transactions and holds no keys.
-2. **Interactive practice desk (browser identities, optional faucet).**
+
+   *What it can't show:* the two classical-key attempts refused before broadcast have no transaction to read, `autoRelease` has no signature to check, and Scene 2's `cancel` reverts on its status check before any signature is read (see [Known limits](#known-limits)).
+3. **Interactive practice desk (browser identities, optional faucet).**
    Open [havenesc.vercel.app/practice](https://havenesc.vercel.app/practice) to generate five fresh local browser identities, fund from the Diana faucet or QoreX, create a live 0.1 fUSD escrow, rehearse the classical-key attack, and run the **Courier delivers, Escrow pays** flow.
-3. **One-command hash verification from a clone (no keys).**
+
+   *What it can't show:* a live escrow here needs test QOR and fUSD from the faucet or QoreX first; with no funds, use `/record` and the recorded scenes instead.
+4. **One-command hash verification from a clone (no keys).**
    ```bash
    git clone --recurse-submodules https://github.com/datharnu/haven-escrow
    cd haven-escrow
@@ -157,7 +165,7 @@ Everything below runs on QoreChain Diana (`qorechain-diana`, EVM chain ID `9800`
    npm run evidence
    ```
    `npm run evidence` reads `deployments/*.json` and re-checks every recorded hash on `qorechain-diana` via `@qorechain/mcp`. On 23 November 2026, after Scene 6, it printed **134 passed, 0 failed** (98 passed before Scene 6; 68 passed after the four scenes on 20 November 2026; 79 passed after the Courier carry on 21 November 2026). It takes about 3–4 minutes: it reads every hash from the testnet one by one.
-4. **Offline contract, TypeScript, and CBOM tests (no chain, no keys).**
+5. **Offline contract, TypeScript, and CBOM tests (no chain, no keys).**
    ```bash
    forge test
    npm run test:ts
@@ -207,7 +215,7 @@ Built for **Build Before Q-Day** (`https://build.qorechain.io/`), category bount
 | **Scoped EVM window** | Create, fund, deliver, release, dispute, resolve, and the classical-key rehearsal each ran inside a scoped EVM window aimed at one contract (or `[A, B]` for funding). `EscrowFactory.create` runs inside a window scoped to `[factory]`. | Deploying `EscrowFactory` itself used an unscoped window because a scoped window cannot create a contract from an EOA. The account's ML-DSA-87 key opens windows; the contract does not. |
 | **`pqcVerify`** | `deliver`, `release`, `dispute`, and `cancel` call `PqAuth.authorize`; `resolve` calls `PqQuorum` — both call `pqcVerify` (`0x…0a01`). Constructor calls `pqcKeyStatus` (`0x…0a02`) for all five parties. | The precompile calls live in vendored `haven-pq-kit` v0.1.0 rather than inlined in `HavenEscrow.sol`. `EscrowFactory` runtime code embeds the escrow initcode containing both addresses. |
 | **Two-stage QCAI audit** | `HavenEscrow`: both PDFs are committed at `docs/audit/stage-1-2026-11-21.pdf` and `docs/audit/stage-2-2026-11-21.pdf`, with all 12 findings mapped below and in `docs/AUDIT.md`. `HavenEscrowV2`: Stage 1 at `docs/audit/v2-stage-1-2026-11-24.pdf`, its 6 findings mapped in `docs/AUDIT.md`. | All three PDFs score 35/100 on the Ethereum (EVM/Solidity) setting. The 12 `HavenEscrow` findings are false positives (8 name functions not in `src/`, 4 name categories). The 6 V2 findings cite `withdraw`, `setFee`, `calculateFee`, `transfer`, `deposit`, `getBalances`, none of which is a function in the paste; `transfer()` is answered by `_pay`'s return check and regression tests. **V2 Stage 2 is not run yet; it runs on 25 November 2026.** `npm run audit:check` re-checks all 18. Quantum readiness is `"Not scored"` on this setting (expected per FAQ). |
-| **Foundry or Hardhat tests** | `forge test` runs 111 Foundry tests (it prints 100: each invariant suite, 6 + 7 invariants, counts as one test) across unit, fuzz (256 runs), invariant (64 runs, 2,560 calls), factory, hostile-token, and byte-vector suites (47 of them for `HavenEscrowV2`, run against a copy of Courier's `DeliveryReceipts`); `npm run test:ts` adds 23 TypeScript tests and `apps/web` Vitest adds 42 web unit tests. | Foundry has no QoreChain precompiles, so tests use 4,627-byte keccak mock signatures. Live ML-DSA-87 signatures are proven on Diana testnet and re-checked by `npm run evidence` and `/record`. |
+| **Foundry or Hardhat tests** | `forge test` runs 111 Foundry tests (it prints 100: each invariant suite, 6 + 7 invariants, counts as one test) across unit, fuzz (256 runs), invariant (64 runs, 2,560 calls), factory, hostile-token, and byte-vector suites (47 of them for `HavenEscrowV2`, run against a copy of Courier's `DeliveryReceipts`); `npm run test:ts` adds 23 TypeScript tests and `apps/web` Vitest adds 46 web unit tests. | Foundry has no QoreChain precompiles, so tests use 4,627-byte keccak mock signatures. Live ML-DSA-87 signatures are proven on Diana testnet and re-checked by `npm run evidence` and `/record`. |
 | **Public GitHub repository under MIT or Apache-2.0** | `https://github.com/datharnu/haven-escrow`, Apache-2.0 (`LICENSE`). | Explorer source verification is not available on Diana explorer; compiler settings are in `foundry.toml`. |
 | **README and testnet addresses** | This single-file `README.md` contains all addresses, hashes, audit findings, and limits. | Testnet only (`qorechain-diana`, chain ID 9800); fUSD has no monetary value. |
 | **Video of up to 3 minutes** | Shot list is ready in `docs/DEMO.md`; featured image is `docs/featured.png`. | [Demo video](https://drive.google.com/file/d/1fdnasWVgEd4Xvn6EQttzeeOz6zZIXtOi/view) (2:12). Motion-graphics explainer built from the recorded evidence, with synthetic narration (ElevenLabs); not a screen recording of a live session. |
@@ -309,7 +317,7 @@ Web app checks:
 cd apps/web
 npm ci
 npm run typecheck
-npm run test:unit         # 42 unit tests (vectors, Courier carry, recorded RPC replies, receipt gate)
+npm run test:unit         # 46 unit tests (vectors, Courier carry, recorded RPC replies, receipt gate, attack bench)
 npm run build             # production Next.js build
 npm run smoke             # Playwright smoke at 390px and 1440px (set HAVEN_LIVE_VERIFY=1 for live RPC)
 ```

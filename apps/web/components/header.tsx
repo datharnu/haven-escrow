@@ -27,12 +27,17 @@ export function Header() {
             Haven Escrow
           </span>
         </Link>
+        <div className="flex items-center gap-2">
+        <Link href="/attack" className="inline-flex h-8 shrink-0 items-center rounded-full px-3 text-[13px] font-medium whitespace-nowrap text-muted transition-colors hover:text-ink">
+          Try to break it
+        </Link>
         <Link
           href="/record"
           className="inline-flex h-8 shrink-0 items-center rounded-full bg-action px-3.5 text-[13px] font-medium whitespace-nowrap text-on-action transition-opacity hover:opacity-90 active:scale-[0.98]"
         >
           Open app
         </Link>
+        </div>
       </div>
     </header>
   );
