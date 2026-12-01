@@ -1,6 +1,6 @@
 # Haven Escrow: project page (build.qorechain.io)
 
-Form-ready text for the project page, in the order of the form. Every address, hash and count below is copied from `README.md`, `docs/kits.md`, `docs/AUDIT.md` and `deployments/*.json` (checked 24 November 2026); `npm run evidence` re-checks them on `qorechain-diana`. Track: **Post-Quantum dApp**.
+Form-ready text for the project page, in the order of the form. Every address, hash and count below is copied from `README.md`, `docs/kits.md`, `docs/AUDIT.md` and `deployments/*.json` (checked 1 December 2026); `npm run evidence` re-checks them on `qorechain-diana`. Track: **Post-Quantum dApp**.
 
 ## 1. Project name and tagline
 
@@ -20,7 +20,7 @@ Freelancers in Nigeria and across Africa paid by clients abroad usually wait on 
 
 **QoreChain pieces.** Every action in a scoped EVM window opened by a hybrid ML-DSA-87 transaction (a classical open was refused, `code 20`); keys registered with proof of possession; fUSD via `MsgConvertCoin`; MCP in `npm run evidence`; QoreScan in `npm run cbom:check`; QoreX and wallet adapter on `/practice`.
 
-**Testing.** 111 Foundry tests (fuzz, invariants, hostile-token), 23 TypeScript, 42 web; `npm run evidence` 134 passed, 0 failed.
+**Testing.** 111 Foundry tests (fuzz, invariants, hostile-token; `forge test` prints 100), 23 TypeScript, 46 web; `npm run evidence` 134 passed, 0 failed (re-run 1 December 2026).
 
 **QCAI.** `HavenEscrow` Stage 1 and 2 plus `HavenEscrowV2` Stage 1, all 35/100 with findings citing functions not in the code. `HavenEscrowV2` Stage 2 (28 November 2026), on the same unchanged source, scored 78/100: its 6 findings name real functions, and each is answered in the code with no change needed. Audit: `docs/audit/` (PDFs), mapped in `docs/AUDIT.md`.
 

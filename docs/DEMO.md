@@ -1,10 +1,10 @@
 # Shot list
 
-The film has not been recorded. This is the list to film from https://havenesc.vercel.app. It runs 2 minutes 55 seconds. Nothing in it is a claim that the film exists.
+The film is recorded: [demo video (2:37)](https://drive.google.com/file/d/1dryp0btJCzUQ4NyZBWE5fi0Qazn40GY8/view), a motion-graphics explainer built from the recorded evidence plus an unedited recording of the live `/record` page (30 November 2026 cut). What follows is the original shot list (planned at 2 minutes 55 seconds, written before filming) to film from https://havenesc.vercel.app; the final cut differs.
 
 Say the words as written. Do not add a wallet, a new transaction, or a third name.
 
-Every shot is on the site. No third name is on `/` and `/record`. The sealed file is on `/record` for scenes 1 and 3. Try to steal the pay is on `/practice` and needs a funded practice deal in that browser. The steal recorded on 21 November 2026 is in `deployments/practice.json`. The film has not been recorded.
+Every shot is on the site. No third name is on `/` and `/record`. The sealed file is on `/record` for scenes 1 and 3. Try to steal the pay is on `/practice` and needs a funded practice deal in that browser. The steal recorded on 21 November 2026 is in `deployments/practice.json`.
 
 "Courier delivers, Escrow pays" ran on 21 November 2026. Shorten shot 2 from 35 seconds to 20 seconds and add the spare shot. The film stays under 3 minutes.
 

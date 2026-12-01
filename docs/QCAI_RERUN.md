@@ -11,7 +11,7 @@ What the repo documents about the tool (`docs/qcai.md`, from the Builder FAQ and
 - The FAQ says a QoreChain EVM setting that knows the PQC precompiles is *planned*. The repo does not record whether it exists yet: check the dashboard's setting list.
 - Use the same setting for runs you want to compare. Both committed stages used "Ethereum (EVM/Solidity)".
 
-## HavenEscrowV2 Stage 2 (25 November 2026)
+## HavenEscrowV2 Stage 2 (done 28 November 2026)
 
 V2 Stage 1 is `docs/audit/v2-stage-1-2026-11-24.pdf` (35/100, 6 findings, triaged in `docs/AUDIT.md`). Stage 2 uses the same setting, "Ethereum (EVM/Solidity)", and the same seven files in the same order:
 
