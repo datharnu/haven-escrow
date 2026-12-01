@@ -43,6 +43,6 @@ Before pasting: `npm run audit:check` prints `6 of 6 V2 finding checks passed`, 
 
 1. **`docs/AUDIT.md`:** add a row to the stage table (report link, generated time from the PDF header, score, risk level, finding count, setting name), then a section with one row per finding: severity, location as printed, and the result: fixed (with commit), regression test (with its name), or false positive and why. Record the score as printed, even if lower.
 2. **`scripts/lib/audit-names.ts`:** add each new finding to `FINDINGS` only if it names something that should not exist (a function, role, or pattern). A finding about a function that does exist needs a real answer in `docs/AUDIT.md`, not this check. Then run `npm run audit:check` and `npm run test:ts`; update the `toHaveLength` counts in `test/ts/audit-names.test.ts`.
-3. **`README.md`:** update the "Audit score in context" line near the top, the **Two-stage QCAI audit** row of the rubric table, and the "Evidence: two-stage QCAI audit findings" section with the new PDF, date, score, and counts.
+3. **`README.md`:** update the "QCAI audit" line near the top, the **Two-stage QCAI audit** row of the track-requirements table, and the "Evidence: two-stage QCAI audit findings" section of `docs/EVIDENCE.md` with the new PDF, date, score, and counts.
 4. **`docs/PROJECT_PAGE.md`** and the project page's "How it's made" field: update the one-line audit note.
 5. **`apps/web/components/questions.tsx`:** update the QCAI question if the score or finding counts changed.

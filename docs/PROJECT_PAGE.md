@@ -26,7 +26,7 @@ Freelancers in Nigeria and across Africa paid by clients abroad usually wait on 
 
 **Limits.** Two colluding arbiters can choose any split and open the file; testnet only, no external audit.
 
-README: "Judge it in 5 minutes", "Where the PQC checks are (for jurors)", "Credits".
+README: "Check it in 2 minutes", "Where the PQC checks are (for jurors)", "Credits"; full evidence in `docs/EVIDENCE.md`.
 
 ## 4. Kits & SDKs to tick
 
@@ -123,12 +123,13 @@ The other two classical-key attempts were refused before broadcast and have no h
 - Video (2:37): https://drive.google.com/file/d/1dryp0btJCzUQ4NyZBWE5fi0Qazn40GY8/view
 - Audit: `docs/audit/` (QCAI PDFs) and https://github.com/datharnu/haven-escrow/blob/master/docs/AUDIT.md
 - For judges:
-  - Judge it in 5 minutes: https://github.com/datharnu/haven-escrow#judge-it-in-5-minutes
+  - Check it in 2 minutes: https://github.com/datharnu/haven-escrow#check-it-in-2-minutes
   - Where the PQC checks are: https://github.com/datharnu/haven-escrow#where-the-pqc-checks-are-for-jurors
   - Judging rubric: https://github.com/datharnu/haven-escrow#judging-rubric-official-weights
   - Delivery receipt gate (V2): https://github.com/datharnu/haven-escrow#delivery-receipt-gate-havenescrowv2
   - Credits: https://github.com/datharnu/haven-escrow#credits
   - Testnet addresses: https://github.com/datharnu/haven-escrow#evidence-testnet-addresses
+  - Full evidence (every hash, QCAI tables, tests): https://github.com/datharnu/haven-escrow/blob/master/docs/EVIDENCE.md
 
 ## 8. Discord summary
 

@@ -2,6 +2,8 @@
 
 21 November 2026. The facts below are the git history and the documents in this repository. Where a commit does not name a model, this note does not invent one.
 
+> **Update, 1 December 2026.** This note was written early in the event and is kept as written. Work after that date (later contracts, testnet runs, audits, videos and test counts) is recorded in the README's AI disclosure and "Built during the hackathon" sections and in docs/EVIDENCE.md. Where they differ, the README is current.
+
 ## Workflow
 
 | Commit | Date | What it added |
